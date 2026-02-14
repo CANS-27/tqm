@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asdhy, esto es para ti 💘</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#ff1e56,#ff758c);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Georgia',serif;
+    overflow:hidden;
+}
+
+/* INTRO */
+.intro{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ff1e56,#ff758c);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+    animation:desaparecer 3s forwards;
+}
+.intro h1{
+    color:white;
+    text-align:center;
+    animation:latido 1s infinite;
+}
+@keyframes desaparecer{
+    0%{opacity:1;}
+    100%{opacity:0;visibility:hidden;}
+}
+
+/* SOBRE */
+.sobre{
+    width:320px;
+    height:200px;
+    background:white;
+    position:absolute;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+.tapa{
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-bottom:110px solid #ff1e56;
+    top:-110px;
+    transition:1s;
+}
+.sobre span{
+    font-weight:bold;
+    color:#e63946;
+}
+
+/* CARTA */
+.carta{
+    background:white;
+    padding:30px;
+    max-width:420px;
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+    text-align:center;
+    display:none;
+    animation:aparecer 1.5s ease;
+    z-index:2;
+}
+@keyframes aparecer{
+    from{opacity:0;transform:scale(0.5);}
+    to{opacity:1;transform:scale(1);}
+}
+
+.corazon{
+    font-size:60px;
+    animation:latido 1s infinite;
+}
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.4);}
+    100%{transform:scale(1);}
+}
+
+button{
+    background:#e63946;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#mensaje{
+    display:none;
+    margin-top:15px;
+    font-weight:bold;
+    color:#e63946;
+}
+
+.pregunta{
+    margin-top:20px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.botones{
+    position:relative;
+    margin-top:10px;
+}
+
+/* Corazones flotando */
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,0.8);
+    animation:flotar 6s linear infinite;
+}
+@keyframes flotar{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+    <h1>Asdhy…<br>esto es solo para ti 💖</h1>
+</div>
+
+<!-- SOBRE -->
+<div class="sobre" id="sobre" onclick="abrirCarta()">
+    <div class="tapa"></div>
+    <span>Toca para abrir 💌</span>
+</div>
+
+<!-- CARTA -->
+<div class="carta" id="carta">
+    <div class="corazon">❤️</div>
+    <h2>Feliz San Valentín</h2>
+
+    <p>
+        Mi amor <b>Asdhy</b>,<br><br>
+        Si supieras lo mucho que te deseo,
+        lo mucho que pienso en ti y lo feliz
+        que soy cuando estás en mi vida…
+        entenderías que no hay nadie más para mí 😏💘
+    </p>
+
+    <button onclick="mostrarMensaje()">💌 Confesión</button>
+
+    <div id="mensaje">
+        Te amo con todo lo que soy,
+        con todo lo que tengo
+        y con todo lo que vendrá 💕
+    </div>
+
+    <div class="pregunta">
+        ¿Quieres ser la dueña de mi corazon? 😍
+    </div>
+
+    <div class="botones">
+        <button onclick="acepto()">✅ Sí 💖</button>
+        <button id="noBtn">❌ No 😅</button>
+    </div>
+
+    <div id="respuesta" style="margin-top:15px;font-weight:bold;color:#ff1e56;"></div>
+</div>
+
+<script>
+function abrirCarta(){
+    document.getElementById("sobre").style.display="none";
+    document.getElementById("carta").style.display="block";
+    document.getElementById("musica").play();
+}
+
+function mostrarMensaje(){
+    document.getElementById("mensaje").style.display="block";
+}
+
+function acepto(){
+    document.getElementById("respuesta").innerHTML="Sabía que dirías que sí 😍💖";
+}
+
+/* Botón NO que se mueve */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    const x=Math.random()*200-100;
+    const y=Math.random()*200-100;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+/* Corazones flotando */
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*30+15+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
